@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BountyCard ID — Virtual Card untuk Penerima USDC di Indonesia</title>
+<meta name="description" content="BountyCard ID: virtual card lewat bot Telegram untuk bug bounty hunter, freelancer, dan kreator Indonesia yang dibayar USDC. Top-up USDC di Solana, belanja online dan via Apple Pay / Google Pay. Biaya transparan, checklist keamanan kartu.">
+<link rel="icon" type="image/png" href="assets/logo-256.png">
+<meta property="og:title" content="BountyCard ID — Virtual Card untuk Penerima USDC">
+<meta property="og:description" content="Terima USDC, belanjakan dengan virtual card. Bot Telegram berbahasa Indonesia, biaya transparan, checklist keamanan dari peneliti keamanan.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo-256.png">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111830; --card:#161f3d; --line:#26315c;
+    --text:#eef1ff; --muted:#aab4d8; --accent:#34d399; --accent2:#38bdf8;
+    --warn:#fbbf24; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 420px,var(--bg) 100%);
+    color:var(--text);line-height:1.65}
+  a{color:var(--accent2)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{padding:20px 0;display:flex;align-items:center;gap:12px}
+  header img{width:44px;height:44px;border-radius:10px}
+  header .brand{font-weight:800;font-size:1.15rem;letter-spacing:.2px}
+  header .brand span{color:var(--accent)}
+  header nav{margin-left:auto;display:none;gap:18px;font-size:.95rem}
+  header nav a{color:var(--muted);text-decoration:none}
+  header nav a:hover{color:var(--text)}
+  @media(min-width:720px){header nav{display:flex}}
+  .hero{padding:36px 0 28px;text-align:left}
+  .badge{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;
+    color:var(--muted);font-size:.82rem;background:rgba(22,31,61,.6)}
+  h1{font-size:2rem;line-height:1.2;margin:16px 0 12px}
+  h1 .hl{color:var(--accent)}
+  @media(min-width:720px){h1{font-size:2.7rem}}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:640px;margin:0 0 24px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;
+    background:var(--accent);color:#06251a;border:1px solid transparent}
+  .btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+  .note{color:var(--muted);font-size:.9rem;margin-top:12px}
+  section{padding:34px 0}
+  h2{font-size:1.55rem;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 22px;max-width:680px}
+  .grid{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:720px){.grid.cols3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols2{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 8px;font-size:1.08rem}
+  .card p{margin:0;color:var(--muted)}
+  .step .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent);
+    color:#06251a;font-weight:800;align-items:center;justify-content:center;margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:.88rem;text-transform:uppercase;letter-spacing:.05em}
+  tr:last-child td{border-bottom:none}
+  td.price{white-space:nowrap;font-weight:700}
+  .example{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);
+    border-radius:var(--radius);padding:16px 20px;margin-top:16px;color:var(--muted)}
+  .example strong{color:var(--text)}
+  ul.check{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  @media(min-width:720px){ul.check{grid-template-columns:1fr 1fr}}
+  ul.check li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px 16px 48px;position:relative;color:var(--muted)}
+  ul.check li strong{color:var(--text);display:block;margin-bottom:2px}
+  ul.check li::before{content:"✓";position:absolute;left:16px;top:14px;width:22px;height:22px;
+    border-radius:50%;background:rgba(52,211,153,.15);color:var(--accent);font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:.85rem}
+  details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted);margin:10px 0 2px}
+  .phases{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:720px){.phases{grid-template-columns:repeat(3,1fr)}}
+  .phase{border:1px dashed var(--line);border-radius:var(--radius);padding:18px;color:var(--muted)}
+  .phase strong{color:var(--text)}
+  .phase .tag{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.92rem}
+  footer a{color:var(--muted)}
+  .disclaimer{font-size:.85rem;color:#7e89b3;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/logo-256.png" alt="Logo BountyCard ID" width="44" height="44">
+    <div class="brand">Bounty<span>Card</span> ID</div>
+    <nav>
+      <a href="#cara">Cara mulai</a>
+      <a href="#biaya">Biaya</a>
+      <a href="#keamanan">Keamanan</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="badge">Dibangun untuk Vibed Hackathon di Solana</span>
+    <h1>Terima USDC, belanjakan dengan <span class="hl">virtual card</span>.</h1>
+    <p class="lead">BountyCard ID adalah virtual card lewat bot Telegram untuk bug bounty hunter,
+      freelancer, dan kreator Indonesia yang dibayar USDC tapi tidak punya kartu kredit.
+      Buat kartu, top-up USDC di Solana, lalu belanja online atau via Apple Pay / Google Pay —
+      dengan penjelasan biaya dan keamanan dalam Bahasa Indonesia.</p>
+    <div class="cta">
+      <a class="btn" href="https://t.me/BountyCardIDBot">Buka bot Telegram @BountyCardIDBot</a>
+      <a class="btn secondary" href="https://vibed.cards/join/bountycardid">Mulai lewat join link</a>
+    </div>
+    <p class="note">Bot sudah live. Periksa ejaan username bot sebelum mengirim USDC:
+      hanya <strong>@BountyCardIDBot</strong> dan join link resmi di atas yang kami kelola.</p>
+  </div>
+
+  <section id="apa">
+    <h2>Apa itu virtual card?</h2>
+    <p class="sub">Virtual card adalah kartu pembayaran digital: kamu mendapat nomor kartu, tanggal
+      kedaluwarsa, dan kode keamanan (CVV) seperti kartu biasa, tanpa kartu fisik. Saldonya kamu
+      isi sendiri (prepaid) dengan USDC, jadi kamu hanya bisa membelanjakan saldo yang sudah kamu
+      top-up. Kartu bisa ditambahkan ke Apple Pay / Google Pay dan dipakai belanja online,
+      langganan tools, VPS, domain, dan kebutuhan kerja lainnya.</p>
+    <div class="grid cols3">
+      <div class="card">
+        <h3>Untuk bug bounty hunter</h3>
+        <p>Reward bounty sering dibayar USDC di chain mana pun. Pindahkan ke Solana, top-up kartu,
+          dan hasilnya bisa langsung dipakai membayar tools dan langganan riset.</p>
+      </div>
+      <div class="card">
+        <h3>Untuk freelancer</h3>
+        <p>Klien luar negeri membayar USDC, tapi pengeluaranmu butuh kartu. Virtual card menjembatani
+          tanpa menunggu kartu kredit bank.</p>
+      </div>
+      <div class="card">
+        <h3>Untuk kreator &amp; komunitas</h3>
+        <p>Donasi dan penghasilan on-chain bisa dibelanjakan untuk produksi konten, software, dan
+          layanan online, dengan kartu terpisah per keperluan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara">
+    <h2>Cara mulai, 3 langkah</h2>
+    <p class="sub">Semua lewat bot Telegram berbahasa Indonesia. Tidak perlu install aplikasi baru.</p>
+    <div class="grid cols3">
+      <div class="card step">
+        <span class="num">1</span>
+        <h3>Buka bot &amp; buat kartu</h3>
+        <p>Buka bot BountyCard ID di Telegram, ikuti panduan membuat virtual card. Kartu standar
+          membutuhkan nomor HP untuk aktivasi dompet digital.</p>
+      </div>
+      <div class="card step">
+        <span class="num">2</span>
+        <h3>Top-up USDC di Solana</h3>
+        <p>Kirim USDC (jaringan Solana) sesuai nominal top-up ditambah biaya load. Pastikan jaringan
+          dan alamat tujuan benar sebelum mengirim — transaksi crypto tidak bisa dibatalkan.</p>
+      </div>
+      <div class="card step">
+        <span class="num">3</span>
+        <h3>Belanja &amp; kelola kartu</h3>
+        <p>Tambahkan kartu ke Apple Pay / Google Pay atau pakai untuk belanja online. Bekukan (freeze)
+          kartu kapan saja dari bot bila tidak dipakai.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="biaya">
+    <h2>Biaya, apa adanya</h2>
+    <p class="sub">Tidak ada biaya tersembunyi versi kami: ini seluruh biaya yang diketahui saat ini.
+      Harga dapat berubah mengikuti penyedia kartu (Vibed); angka final selalu ditampilkan di bot
+      sebelum kamu membayar.</p>
+    <table>
+      <thead><tr><th>Item</th><th>Biaya</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Pembuatan virtual card</td>
+          <td class="price">$20</td>
+          <td>Sekali bayar per kartu, dibayar dengan USDC.</td>
+        </tr>
+        <tr>
+          <td>Biaya load / top-up</td>
+          <td class="price">5%</td>
+          <td>Dari nominal top-up, dikenakan penyedia kartu.</td>
+        </tr>
+        <tr>
+          <td>Fee BountyCard ID</td>
+          <td class="price">1%</td>
+          <td>Fee builder kami dari nominal top-up, untuk menjalankan layanan dan dukungan Bahasa Indonesia.</td>
+        </tr>
+        <tr>
+          <td>Biaya bulanan</td>
+          <td class="price">$0</td>
+          <td>Tidak ada biaya bulanan dari BountyCard ID.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="example">
+      <strong>Contoh hitungan:</strong> top-up $50 berarti biaya load 5% ($2,50) + fee BountyCard ID 1%
+      ($0,50), jadi total yang kamu bayar sekitar $53 untuk saldo kartu $50 — di luar biaya pembuatan
+      kartu $20 di awal. Kartu ini memang tidak murah; pertimbangkan apakah kemudahan belanja USDC
+      sepadan untuk kebutuhanmu sebelum membuat kartu.
+    </div>
+  </section>
+
+  <section id="keamanan">
+    <h2>Checklist keamanan kartu</h2>
+    <p class="sub">BountyCard ID dibangun oleh peneliti keamanan smart contract. Kebiasaan sederhana
+      ini jauh lebih penting daripada fitur apa pun:</p>
+    <ul class="check">
+      <li><strong>Jangan pernah bagikan detail kartu</strong>
+        Nomor kartu, CVV, dan kode OTP adalah rahasia. Admin bot yang asli tidak akan pernah memintanya.</li>
+      <li><strong>Bekukan kartu saat tidak dipakai</strong>
+        Freeze dari bot setelah belanja, unfreeze hanya saat akan transaksi. Kartu beku tidak bisa ditagih.</li>
+      <li><strong>Pisahkan kartu per keperluan</strong>
+        Satu kartu untuk langganan, satu untuk belanja sesekali. Bila satu bocor, yang lain tetap aman.</li>
+      <li><strong>Isi saldo seperlunya</strong>
+        Karena prepaid, saldo kecil membatasi kerugian bila detail kartu bocor. Top-up lagi itu mudah.</li>
+      <li><strong>Waspada bot dan link palsu</strong>
+        Hanya gunakan link bot dan join link resmi dari halaman ini. Periksa ejaan username bot sebelum mengirim USDC.</li>
+      <li><strong>Periksa jaringan sebelum top-up</strong>
+        Top-up memakai USDC jaringan Solana. Salah jaringan atau alamat berarti dana bisa hilang permanen.</li>
+    </ul>
+  </section>
+
+  <section id="fase">
+    <h2>Satu brand, tiga fase</h2>
+    <p class="sub">BountyCard ID adalah fase pertama dari suite keamanan pembayaran yang dibangun
+      selama Vibed Hackathon di atas tiga white-label Vibed.</p>
+    <div class="phases">
+      <div class="phase"><span class="tag">Fase A — sekarang</span><br>
+        <strong>BountyCard ID</strong><br>Bot kartu Telegram + landing Bahasa Indonesia untuk penerima USDC.</div>
+      <div class="phase"><span class="tag">Fase B — berikutnya</span><br>
+        <strong>ShieldCard</strong><br>Kartu online sekali pakai via Cards API untuk langganan dan trial, freeze kapan saja.</div>
+      <div class="phase"><span class="tag">Fase C — berikutnya</span><br>
+        <strong>Terminal Aman</strong><br>Terminal trading Solana dengan skor keamanan token sebelum kamu trade.</div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Pertanyaan umum</h2>
+    <details>
+      <summary>Apakah perlu KYC untuk membuat kartu?</summary>
+      <p>Menurut dokumentasi penyedia kartu (Vibed), pemegang kartu (cardholder) tidak melewati KYC
+        dokumen identitas. Kartu standar membutuhkan nomor HP untuk aktivasi Apple Pay / Google Pay.
+        Ketentuan penyedia dapat berubah; bila berubah, halaman ini akan diperbarui.</p>
+    </details>
+    <details>
+      <summary>USDC dari chain lain bisa dipakai?</summary>
+      <p>Top-up dilakukan dengan USDC di jaringan Solana. Bila reward atau penghasilanmu ada di chain
+        lain (misalnya Ethereum atau Base), kamu perlu memindahkannya ke Solana terlebih dahulu lewat
+        bridge atau exchange pilihanmu. Periksa alamat dan jaringan dengan teliti.</p>
+    </details>
+    <details>
+      <summary>Apakah ini kartu kredit atau rekening bank?</summary>
+      <p>Bukan. Ini virtual card prepaid: kamu membelanjakan saldo yang sudah kamu top-up sendiri.
+        Tidak ada kredit, tidak ada bunga, dan tidak ada janji imbal hasil apa pun.</p>
+    </details>
+    <details>
+      <summary>Berapa lama kartu aktif setelah top-up?</summary>
+      <p>Menurut penyedia, kartu umumnya aktif beberapa menit setelah top-up pertama terkonfirmasi.
+        Top-up nominal besar dapat melewati pemeriksaan manual singkat dari penyedia.</p>
+    </details>
+    <details>
+      <summary>Siapa yang menjalankan BountyCard ID?</summary>
+      <p>Robetz1487, peneliti keamanan smart contract solo dari Indonesia, pembuat Bounty Terms Checker
+        dan PQ Attest. Infrastruktur kartu disediakan Vibed sebagai white-label; BountyCard ID adalah
+        brand, bot, dan lapisan edukasi keamanannya.</p>
+    </details>
+    <details>
+      <summary>Apa risikonya?</summary>
+      <p>Biaya kartu dan load tergolong mahal dibanding kartu bank. Dana top-up yang sudah terkirim
+        tidak bisa ditarik kembali lewat BountyCard ID. Layanan bergantung pada penyedia kartu pihak
+        ketiga, yang ketentuannya dapat berubah. Gunakan saldo seperlunya dan baca checklist keamanan
+        di atas.</p>
+    </details>
+  </section>
+
+  <footer>
+    <div>BountyCard ID — dibangun oleh <a href="https://github.com/robetz1487">Robetz1487</a>
+      untuk <a href="https://vibed.cards/hackathon">Vibed Hackathon</a> di Solana.
+      Infrastruktur virtual card oleh Vibed (white-label).</div>
+    <div class="disclaimer">Halaman ini bersifat informasi dan bukan nasihat keuangan. Biaya mengikuti
+      ketentuan penyedia kartu dan dapat berubah; angka final ditampilkan di bot sebelum pembayaran.
+      BountyCard ID bukan bank dan bukan penerbit kartu.</div>
+  </footer>
+</div>
+</body>
+</html>
